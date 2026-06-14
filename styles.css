@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #0b1220; color: #e5eefc; overflow: hidden; }
+header { height: 56px; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #111a2e; border-bottom: 1px solid #26344f; }
+.brand { font-weight: 800; margin-right: auto; }
+button { background: #243658; color: #e5eefc; border: 1px solid #415981; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+button:hover { filter: brightness(1.18); }
+#healthBar { height: 42px; display: flex; gap: 8px; align-items: center; padding: 6px 12px; background: #0f1729; border-bottom: 1px solid #26344f; }
+.health-pill { padding: 6px 9px; border-radius: 999px; background: #1f2b46; font-size: 12px; }
+.ok { border-left: 5px solid #22c55e; }
+.warn { border-left: 5px solid #eab308; }
+.bad { border-left: 5px solid #ef4444; }
+#grid { height: calc(100vh - 98px); display: grid; gap: 8px; padding: 8px; transition: all .3s ease; }
+.grid-1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.grid-2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+.grid-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.grid-6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+.tile { position: relative; overflow: hidden; border: 1px solid #2f4267; border-radius: 14px; background: #101827; box-shadow: 0 10px 28px rgba(0,0,0,.25); animation: pop .28s ease; }
+@keyframes pop { from { transform: scale(.98); opacity:.7 } to { transform: scale(1); opacity:1 } }
+.tileHeader { height: 38px; display:flex; align-items:center; gap:6px; padding: 6px 8px; background: #18243c; cursor: grab; }
+.title { font-weight: 700; margin-right: auto; }
+.status { font-size: 12px; padding: 3px 6px; border-radius: 999px; background: #263653; }
+webview { width: 100%; height: calc(100% - 38px); background: white; }
+.overlay { position:absolute; inset:38px 0 0 0; display:none; place-items:center; background:rgba(7,12,24,.86); z-index:5; text-align:center; padding:18px; }
+.overlay.show { display:grid; }
+.overlay h2 { margin:0 0 8px; }
+.dragging { opacity: .45; outline: 3px dashed #8fb4ff; }
+dialog { width: 640px; border: 1px solid #506994; border-radius: 14px; background: #111a2e; color: #e5eefc; padding: 14px; }
+dialog::backdrop { background: rgba(0,0,0,.55); }
+#commandInput { width:100%; font-size:18px; padding:12px; border-radius:10px; border:1px solid #506994; background:#0b1220; color:#fff; }
+.hint { margin-top: 10px; font-size: 12px; color:#aab8d5; }
+#missionPanel { position: fixed; right: 16px; top: 116px; width: 340px; max-height: 75vh; overflow:auto; background:#111a2e; border:1px solid #506994; border-radius:16px; padding:14px; box-shadow: 0 20px 60px rgba(0,0,0,.45); z-index:10; }
+.hidden { display:none; }
+.metric { display:flex; justify-content:space-between; border-bottom:1px solid #243658; padding:8px 0; }
+.focused { grid-column: 1 / -1; grid-row: 1 / -1; z-index: 3; }

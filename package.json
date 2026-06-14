@@ -1,0 +1,12 @@
+{
+  "name": "electron-control-center-demo",
+  "version": "1.0.0",
+  "description": "Electron shell demo hosting multiple web apps with layouts, monitoring, recovery and command center",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "latest"
+  }
+}

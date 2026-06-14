@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>Electron Control Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">⚡ Electron Control Center</div>
+    <button data-layout="1">1 App</button>
+    <button data-layout="2">2 Apps</button>
+    <button data-layout="4">4 Apps</button>
+    <button data-layout="6">6 Apps</button>
+    <button id="saveLayout">Save Layout</button>
+    <button id="loadLayout">Load Layout</button>
+    <button id="opsWall">Operations Wall</button>
+    <button id="mission">Mission Control</button>
+    <button id="palette">⌘ Command</button>
+  </header>
+
+  <section id="healthBar"></section>
+  <main id="grid"></main>
+
+  <dialog id="commandDialog">
+    <input id="commandInput" placeholder="open jira | reload app1 | focus app2 | wall | health | restart failed" />
+    <div class="hint">Commands: wall, health, reload app1, focus app2, float app3, crash app1, capture app1, record app1, stop app1</div>
+  </dialog>
+
+  <aside id="missionPanel" class="hidden"></aside>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
