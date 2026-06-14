@@ -4,9 +4,41 @@
   "description": "Electron shell demo hosting multiple web apps with layouts, monitoring, recovery and command center",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder"
   },
   "devDependencies": {
-    "electron": "latest"
-  }
+    "electron": "latest",
+    "electron-builder": "^26.15.3"  },
+  "build": {
+    "appId": "com.example.electron-control-center",
+    "productName": "Electron Control Center",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }  }
 }
